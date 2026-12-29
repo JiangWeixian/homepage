@@ -50,7 +50,7 @@ const typographyVariants = cva('', {
 })
 
 export interface TypographyProps
-  extends React.HTMLAttributes<HTMLElement>,
+  extends Omit<React.HTMLAttributes<HTMLElement>, 'color'>,
   VariantProps<typeof typographyVariants> {
   as?: 'div' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'p' | 'span'
   // Legacy props for compatibility with Mayumi
@@ -98,7 +98,7 @@ const Typography = React.forwardRef<HTMLElement, TypographyProps>(
     }
 
     // Handle legacy color prop
-    let computedColor = color
+    let computedColor: TypographyProps['color'] = color
     if (type === 'secondary') {
       computedColor = 'secondary'
     }

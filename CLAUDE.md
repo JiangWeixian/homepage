@@ -8,19 +8,20 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - `pnpm build` - Build production application
 - `pnpm start` - Start production server
 - `pnpm test` - Run tests with Vitest
-- `pnpm lint` - Run ESLint (note: configured to run on "lint" directory, not source files)
+- `pnpm lint` - Run ESLint with flat config (`eslint.config.mjs`)
 - `pnpm lint:fix` - Run ESLint with auto-fix
 
 ## Project Architecture
 
-This is a Next.js 12 homepage/blog built with:
+This is a Next.js 16 homepage/blog (Pages Router) built with:
 
-- **Framework**: Next.js 12.3.4 with React 18
-- **Styling**: Tailwind CSS + shadcn/ui components
-- **Content**: GitHub Issues as blog posts (fetched via GraphQL API)
+- **Framework**: Next.js 16.5.3 with React 19 and Turbopack
+- **Language**: TypeScript 6
+- **Styling**: Tailwind CSS 4 + shadcn/ui components (Radix UI primitives)
+- **Content**: GitHub Issues as blog posts (fetched via GraphQL API), statically generated with `getStaticProps` / `getStaticPaths` and refreshed on demand with `res.revalidate()`
 - **Package Manager**: pnpm
-- **Testing**: Vitest
-- **Linting**: ESLint with @aiou/eslint-config
+- **Testing**: Vitest 5
+- **Linting**: ESLint 10 with @aiou/eslint-config
 
 ### Key Components
 
@@ -44,10 +45,10 @@ The site uses GitHub Issues as a CMS:
 
 ### Build Configuration
 
-- **SVG Handling**: SVGs are processed via @svgr/webpack
-- **Image Optimization**: Configured for specific domains including GitHub
+- **SVG Handling**: SVGs are processed via `@svgr/webpack` configured as a Turbopack rule
+- **Image Optimization**: Configured for specific remote patterns including GitHub
 - **Environment Variables**: Runtime environment detection for Vercel deployment
-- **Webpack**: Custom alias configuration for React in development
+- **MDX**: Compiled with `next-mdx-remote` and highlighted with `@shikijs/rehype`
 
 ### Page Structure
 
@@ -61,7 +62,7 @@ The site uses GitHub Issues as a CMS:
 
 - **shadcn/ui**: Component library built on Radix UI + Tailwind CSS
 - **CSS Variables**: Dark/light theme support via CSS custom properties
-- **Tailwind CSS**: Utility-first CSS framework for styling
+- **Tailwind CSS 4**: Configured via `@import "tailwindcss"` and `@config` in `styles/globals.css`, with PostCSS plugin `@tailwindcss/postcss`
 - **Global Styles**: Located in `styles/` directory
 - **Component System**: 
   - `lib/utils.ts` - Contains `cn()` utility for conditional classes
@@ -70,5 +71,5 @@ The site uses GitHub Issues as a CMS:
 
 ### API Routes
 
-- `/api/readlist` - Readlist data endpoint
-- `/api/revalidate` - ISR revalidation endpoint
+- `/api/readlist` - On-demand revalidation endpoint for `/readlist`
+- `/api/revalidate` - On-demand ISR revalidation endpoint for `/issues` and `/issues/id/[id]`

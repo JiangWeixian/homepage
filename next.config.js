@@ -1,64 +1,47 @@
-const path = require('node:path')
-// servalize date from prisma
-const { withSuperjson } = require('next-superjson')
+const repoOwner = process.env.VERCEL
+  ? process.env.NEXT_PUBLIC_VERCEL_GIT_REPO_OWNER
+  : 'JiangWeixian'
+const repoName = process.env.VERCEL
+  ? process.env.NEXT_PUBLIC_VERCEL_GIT_REPO_SLUG
+  : 'homepage'
 
-if (process.env.NODE_ENV === 'development') {
+if (process.env.VERCEL) {
+  console.log('[Nextjs] running on platform vercel')
+} else if (process.env.NODE_ENV === 'development') {
   console.log('info  - lanUrl:', `http://${require('address').ip()}:3000`)
 }
 
-const define = () => {
-  // TODO: netlify
-  if (process.env.VERCEL) {
-    console.log('[Nextjs] running on platform vercel')
-    // https://vercel.com/docs/concepts/projects/environment-variables
-    const env = {
-      'process.env.REPO_OWNER': JSON.stringify(process.env.NEXT_PUBLIC_VERCEL_GIT_REPO_OWNER),
-      'process.env.REPO_NAME': JSON.stringify(process.env.NEXT_PUBLIC_VERCEL_GIT_REPO_SLUG),
-      'process.env.__DEV__': JSON.stringify(process.env.NODE_ENV === 'development'),
-    }
-    return env
-  }
-  return {
-    'process.env.REPO_OWNER': JSON.stringify('JiangWeixian'),
-    'process.env.REPO_NAME': JSON.stringify('homepage'),
-    'process.env.__DEV__': JSON.stringify(process.env.NODE_ENV === 'development'),
-  }
-}
-
 /** @type {import('next').NextConfig} */
-const nextConfig = withSuperjson()({
-  swcMinify: false,
+const nextConfig = {
   reactStrictMode: false,
-  eslint: {
-    ignoreDuringBuilds: true,
-  },
-  typescript: {
-    ignoreBuildErrors: true,
+  transpilePackages: ['next-mdx-remote'],
+  env: {
+    REPO_OWNER: repoOwner,
+    REPO_NAME: repoName,
   },
   images: {
-    // realme-ten.vercel.app is website provide svg images build with svg foreignObject
-    domains: [
-      'github.com',
-      'images.unsplash.com',
-      'user-images.githubusercontent.com',
-      'realme-ten.vercel.app',
-      'neo-docs.netlify.app',
+    ...(process.env.NODE_ENV === 'development' && { dangerouslyAllowLocalIP: true }),
+    remotePatterns: [
+      { protocol: 'https', hostname: 'github.com' },
+      { protocol: 'https', hostname: 'images.unsplash.com' },
+      { protocol: 'https', hostname: 'user-images.githubusercontent.com' },
+      { protocol: 'https', hostname: 'realme-ten.vercel.app' },
+      { protocol: 'https', hostname: 'neo-docs.netlify.app' },
     ],
     dangerouslyAllowSVG: true,
     contentSecurityPolicy: 'default-src \'self\'; script-src \'none\'; sandbox;',
   },
-  webpack(config, context) {
-    config.resolve.symlinks = true
-    if (process.env.NODE_ENV === 'development') {
-      config.resolve.alias.react = path.resolve(__dirname, './node_modules/react')
-    }
-    config.plugins.push(new context.webpack.DefinePlugin(define()))
-    config.module.rules.push({
-      test: /\.svg$/,
-      use: ['@svgr/webpack'],
-    })
-    return config
+  outputFileTracingIncludes: {
+    '/issues/id/[id]': ['./node_modules/shiki/**/*'],
   },
-})
+  turbopack: {
+    rules: {
+      '*.svg': {
+        loaders: ['@svgr/webpack'],
+        as: '*.js',
+      },
+    },
+  },
+}
 
 module.exports = nextConfig

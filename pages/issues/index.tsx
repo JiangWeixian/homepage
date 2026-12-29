@@ -16,6 +16,10 @@ import { format } from '~/lib/time'
 import type { Issue, IssueMeta } from '~/types'
 import type { GetStaticProps, NextPage } from 'next'
 
+export const config = {
+  maxDuration: 60,
+}
+
 export const getStaticProps: GetStaticProps = async () => {
   console.log('[Next.js] Running getStaticProps for issue list')
   const client = createGithubAPIClient()

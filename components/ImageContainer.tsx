@@ -24,19 +24,22 @@ const styles: React.CSSProperties = {
   aspectRatio: '2/1',
 }
 
-const RealmeSvgImage = (props: React.ImgHTMLAttributes<HTMLImageElement> & { imgStyle?: React.ImgHTMLAttributes<HTMLImageElement>['style'] }) => {
+const RealmeSvgImage = ({ imgStyle, style, src, ...props }: React.ImgHTMLAttributes<HTMLImageElement> & { imgStyle?: React.ImgHTMLAttributes<HTMLImageElement>['style'] }) => {
   const [ref, bounds] = useMeasure()
+  const ready = bounds.width > 0 && bounds.height > 0
   return (
-    <div ref={ref} style={{ ...styles, ...props.style }}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        {...props}
-        style={props.imgStyle}
-        src={withQuery(props.src as string, {
-          width: bounds.width.toString(),
-          height: bounds.height.toString(),
-        })}
-      />
+    <div ref={ref} style={{ ...styles, ...style }}>
+      {ready && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          {...props}
+          style={imgStyle}
+          src={withQuery(src as string, {
+            width: bounds.width.toString(),
+            height: bounds.height.toString(),
+          })}
+        />
+      )}
     </div>
   )
 }
@@ -55,7 +58,13 @@ export const Image = (
         ? (
             fallbackImgElement === 'next'
               ? (
-                <NextImage style={style} src={props.src} alt={props.alt} objectFit="cover" layout="fill" />
+                <NextImage
+                  style={{ ...props.style, ...style, objectFit: 'cover' }}
+                  src={props.src}
+                  alt={props.alt}
+                  sizes="(min-width: 768px) 800px, 100vw"
+                  fill
+                />
                 )
               : (
                 // eslint-disable-next-line @next/next/no-img-element

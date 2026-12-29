@@ -42,3 +42,4 @@ prisma/prisma-client
 
 # scripts
 scripts
+.env*
