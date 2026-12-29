@@ -1,3 +1,5 @@
+@reference "./globals.css";
+
 /* overwrite default styles
 refs: https://github.com/brianlovin/briOS/blob/main/src/styles/prose-styles.css  */
 
@@ -105,7 +107,7 @@ refs: https://github.com/brianlovin/briOS/blob/main/src/styles/prose-styles.css 
 }
 
 .prose pre {
-  @apply px-8 py-6 space-y-4 text-sm text-gray-800 bg-gray-400 border-gray-300 rounded-md bg-opacity-5 dark:border-gray-800 dark:text-gray-200;
+  @apply px-8 py-6 space-y-4 text-sm text-gray-800 bg-gray-400/5 border-gray-300 rounded-md dark:border-gray-800 dark:text-gray-200;
 }
 
 .prose.comment {

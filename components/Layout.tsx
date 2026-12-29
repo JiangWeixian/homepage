@@ -3,7 +3,6 @@ import Link from 'next/link'
 
 import Github from '~/components/Icons/Github.svg'
 import Twitter from '~/components/Icons/Twitter.svg'
-import { Link as UILink } from '~/components/ui/link'
 import { Typography } from '~/components/ui/typography'
 import { cn } from '~/lib/utils'
 
@@ -59,26 +58,20 @@ export const Nav = (props: NavProps) => {
       </Typography>
       {props.displayTabs && (
         <>
-          <Link href="/issues">
-            <UILink animation="reverse">
-              <Typography weight="semibold" type="quaternary">
-                Issues
-              </Typography>
-            </UILink>
+          <Link href="/issues" className="cursor-pointer text-primary transition-colors duration-200 hover:opacity-80">
+            <Typography weight="semibold" type="quaternary">
+              Issues
+            </Typography>
           </Link>
-          <Link href="/projects">
-            <UILink animation="reverse">
-              <Typography weight="semibold" type="quaternary">
-                Projects
-              </Typography>
-            </UILink>
+          <Link href="/projects" className="cursor-pointer text-primary transition-colors duration-200 hover:opacity-80">
+            <Typography weight="semibold" type="quaternary">
+              Projects
+            </Typography>
           </Link>
-          <Link href="/readlist">
-            <UILink animation="reverse">
-              <Typography weight="semibold" type="quaternary">
-                Readlist
-              </Typography>
-            </UILink>
+          <Link href="/readlist" className="cursor-pointer text-primary transition-colors duration-200 hover:opacity-80">
+            <Typography weight="semibold" type="quaternary">
+              Readlist
+            </Typography>
           </Link>
         </>
       )}
@@ -105,12 +98,12 @@ export const Footer = () => {
           <div className="flex gap-4">
             <Link href="https://github.com/JiangWeixian">
               <div className="h-4 w-4 cursor-pointer fill-muted-foreground transition-colors hover:fill-foreground">
-                <Twitter />
+                <Github />
               </div>
             </Link>
             <Link href="https://twitter.com/JiangWeixian">
               <div className="h-4 w-4 cursor-pointer fill-muted-foreground transition-colors hover:fill-foreground">
-                <Github />
+                <Twitter />
               </div>
             </Link>
           </div>

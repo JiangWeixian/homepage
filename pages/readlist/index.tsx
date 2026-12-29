@@ -51,13 +51,13 @@ const ReadList: NextPage<ReadListProps> = (props) => {
         <SponsorLink />
       </div>
       <div className="mt-8 flex min-h-screen w-full auto-rows-max flex-col gap-4 px-8 md:container md:px-48">
-        {props.articles.map((article) => {
+        {props.articles.map((article, index) => {
           const m = dayjs(article.timestamp).format('YYYY MMM')
           const display = !records[m]
           records[m] = true
           return (
             // yyyy-mm
-            <div key={article.meta.url} className={clsx('relative flex w-full cursor-pointer flex-row pr-12 md:pr-16', `year-${dayjs(article.timestamp).format('YYYY-MMMM').toLowerCase()}`)}>
+            <div key={`${article.meta.url}-${index}`} className={clsx('relative flex w-full cursor-pointer flex-row pr-12 md:pr-16', `year-${dayjs(article.timestamp).format('YYYY-MMMM').toLowerCase()}`)}>
               <div className="relative box-border flex w-full items-center justify-between text-left">
                 <div className="absolute top-1/2 z-0 box-border h-px w-full translate-y-1/2 bg-border"></div>
                 <Typography className="relative z-10 max-w-[80%] truncate bg-black pr-2 leading-8 text-foreground transition-colors hover:text-foreground/90">

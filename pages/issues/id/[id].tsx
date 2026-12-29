@@ -1,5 +1,5 @@
 import { TOC } from '@mayumi-org/toc'
-import rehypeShiki from '@stefanprobst/rehype-shiki'
+import rehypeShiki from '@shikijs/rehype'
 import { useRouter } from 'next/router'
 import { MDXRemote } from 'next-mdx-remote'
 import { serialize } from 'next-mdx-remote/serialize'
@@ -39,9 +39,8 @@ export async function getStaticPaths() {
   }
 }
 
-const getHighlighter = async () => {
-  const shiki = await import('shiki')
-  return shiki.getHighlighter({ theme: 'github-dark' })
+export const config = {
+  maxDuration: 60,
 }
 
 export const getStaticProps: GetStaticProps = async ({ params }) => {
@@ -54,9 +53,6 @@ export const getStaticProps: GetStaticProps = async ({ params }) => {
 
   const headings: Headings = []
 
-  // Get highlighter before passing to rehype plugin
-  const highlighter = await getHighlighter()
-
   const mdxSource = await serialize(meta.content, {
     mdxOptions: {
       development: false,
@@ -64,7 +60,7 @@ export const getStaticProps: GetStaticProps = async ({ params }) => {
         rehypeSlug,
         rehypeAutolinkHeadings,
         [rehypePluginHeadings, { rank: 2, headings }],
-        [rehypeShiki, { highlighter }],
+        [rehypeShiki, { theme: 'github-dark' }],
       ],
       remarkPlugins: [remarkGFM, remarkRefinedGithub],
     },
@@ -157,11 +153,6 @@ const Page: NextPage<PageProps> = ({ issue, meta, headings = [] }) => {
       <Footer />
     </Layout>
   )
-}
-
-// refs: https://github.com/vercel/next.js/issues/34246
-export const config = {
-  unstable_includeFiles: ['node_modules/shiki/**/*.+(js|json)'],
 }
 
 export default Page

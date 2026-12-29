@@ -1,6 +1,10 @@
 // Next.js API route support: https://nextjs.org/docs/api-routes/introduction
 import type { NextApiRequest, NextApiResponse } from 'next'
 
+export const config = {
+  maxDuration: 60,
+}
+
 export default async function handler(req: NextApiRequest, res: NextApiResponse<string>) {
   // auth revalidate user with github_token
   const secret = process.env.GITHUB_TOKEN

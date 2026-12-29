@@ -95,7 +95,7 @@ const ProjectCard = ({ item }: { item: Item }) => {
     ty: isHover ? '0%' : '100%',
   })
   return (
-    <div className="aspect-square bg-slate-900" onMouseEnter={() => hover(true)} onMouseLeave={() => hover(false)}>
+    <div className="relative aspect-square bg-slate-900" onMouseEnter={() => hover(true)} onMouseLeave={() => hover(false)}>
       <Image alt={item.name} src={item.image!} style={{ aspectRatio: '1/1' }} />
       <BoxCard
         style={{ transform: ty.to(v => `translateY(${v})`) }}
